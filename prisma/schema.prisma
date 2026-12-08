@@ -34,7 +34,7 @@ model Reservation {
   guestName          String
   email              String
   phone              String
-  partySize          Int
+  partySize          Int?
   guestReservationCount Int              @default(1)
   startsAt           DateTime          @db.Timestamptz(6)
   endsAt             DateTime          @db.Timestamptz(6)

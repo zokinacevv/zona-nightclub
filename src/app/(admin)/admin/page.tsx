@@ -117,7 +117,7 @@ function ReservationList({
               </summary>
               <div className="border-t border-white/10 px-4 pb-4 pt-3">
                 <p className="text-sm text-muted">
-                  {item.phone} · {item.partySize} guests
+                  {item.phone || "No phone"} · {item.partySize === null ? "Guest count not specified" : `${item.partySize} guests`}
                 </p>
                 <p className="mt-1 text-xs text-muted">
                   {item.bookingSource.replaceAll("_", " ")} · Guest #{item.guestReservationCount}

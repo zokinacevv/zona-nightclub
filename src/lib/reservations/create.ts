@@ -14,7 +14,7 @@ export type CreateWebsiteReservationInput = {
   guestName: string;
   email: string;
   phone: string;
-  partySize: number;
+  partySize: number | null;
   serviceDate: string;
   startTime: string;
   durationHours: BookingDurationHours;
@@ -65,7 +65,7 @@ export async function createWebsiteReservation(
         where: {
           OR: [
             { email: input.email.toLowerCase() },
-            { phone: input.phone.trim() },
+            ...(input.phone.trim() ? [{ phone: input.phone.trim() }] : []),
           ],
         },
       }),

@@ -13,7 +13,7 @@ export type ReservationEmailData = {
   guestName: string;
   email: string;
   phone: string;
-  partySize: number;
+  partySize: number | null;
   guestNotes: string | null;
   startsAt: Date;
   endsAt: Date;
@@ -72,7 +72,7 @@ function detailsTable(reservation: ReservationEmailData) {
     reservationDurationHours(reservation.startsAt, reservation.endsAt),
   );
   const row = (label: string, value: string) => `<tr><td colspan="2" style="padding:8px 0;text-align:center"><div style="color:#999;font-size:12px;text-transform:uppercase;letter-spacing:1px">${label}</div><div style="font-weight:700;font-size:17px">${value}</div></td></tr>`;
-  return `<table style="width:100%;border-collapse:collapse;margin:22px 0">${row("Guest", escapeHtml(reservation.guestName))}${row("Date", escapeHtml(details.date))}${row("Time", `${details.startTime}–${details.endTime}`)}${row("Guests", String(reservation.partySize))}${row("Estimated price", formatReservationPrice(price))}</table>`;
+  return `<table style="width:100%;border-collapse:collapse;margin:22px 0">${row("Guest", escapeHtml(reservation.guestName))}${row("Date", escapeHtml(details.date))}${row("Time", `${details.startTime}–${details.endTime}`)}${row("Guests", reservation.partySize === null ? "Not specified" : String(reservation.partySize))}${row("Estimated price", formatReservationPrice(price))}</table>`;
 }
 
 function cancellationFeeNotice(reservation: ReservationEmailData) {

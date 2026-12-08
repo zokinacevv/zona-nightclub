@@ -102,8 +102,8 @@ export function ManualReservationForm() {
       {[
         ["guestName", "Guest name", "text"],
         ["email", "Email", "email"],
-        ["phone", "Phone", "tel"],
-        ["partySize", "Party size", "number"],
+        ["phone", "Phone (optional)", "tel"],
+        ["partySize", "Party size (optional)", "number"],
       ].map(([name, label, type]) => (
         <label className="text-sm" key={name}>
           {label}
@@ -111,7 +111,7 @@ export function ManualReservationForm() {
             className="mt-2 min-h-11 w-full border border-white/20 bg-surface px-3"
             min={name === "partySize" ? "1" : undefined}
             name={name}
-            required
+            required={name !== "phone" && name !== "partySize"}
             type={type}
           />
         </label>

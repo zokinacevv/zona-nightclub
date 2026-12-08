@@ -1,0 +1,1 @@
+ALTER TABLE "Reservation" ALTER COLUMN "partySize" DROP NOT NULL;

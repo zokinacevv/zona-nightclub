@@ -142,7 +142,7 @@ export function AvailabilityCalendar() {
   const [guestName, setGuestName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [partySize, setPartySize] = useState("1");
+  const [partySize, setPartySize] = useState("");
   const [message, setMessage] = useState<string>();
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -292,7 +292,7 @@ export function AvailabilityCalendar() {
           guestName: guestName.trim(),
           email: email.trim(),
           phone: phone.trim(),
-          partySize: Number(partySize),
+          partySize: partySize.trim() ? Number(partySize) : null,
           serviceDate: selectedDate,
           startTime,
           durationHours,
@@ -519,8 +519,8 @@ export function AvailabilityCalendar() {
             <p className="text-sm font-semibold">Guest details</p>
             <input className="w-full border border-white/20 bg-background p-3" onChange={(event) => setGuestName(event.target.value)} placeholder="Guest name" required value={guestName} />
             <input className="w-full border border-white/20 bg-background p-3" onChange={(event) => setEmail(event.target.value)} placeholder="Email" required type="email" value={email} />
-            <input className="w-full border border-white/20 bg-background p-3" onChange={(event) => setPhone(event.target.value)} placeholder="Phone" required type="tel" value={phone} />
-            <input className="w-full border border-white/20 bg-background p-3" min="1" onChange={(event) => setPartySize(event.target.value)} placeholder="Number of guests" required type="number" value={partySize} />
+            <input className="w-full border border-white/20 bg-background p-3" onChange={(event) => setPhone(event.target.value)} placeholder="Phone (optional)" type="tel" value={phone} />
+            <input className="w-full border border-white/20 bg-background p-3" min="1" onChange={(event) => setPartySize(event.target.value)} placeholder="Number of guests (optional)" type="number" value={partySize} />
           </div>
         ) : null}
         <button className="w-full bg-accent p-3 font-bold text-white uppercase disabled:opacity-50" disabled={isSubmitting} type="submit">

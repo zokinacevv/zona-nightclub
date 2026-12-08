@@ -23,9 +23,11 @@ export async function POST(request: NextRequest) {
       { error: "Choose a valid booking source." },
       { status: 400 },
     );
-  const partySize = Number(body.partySize);
+  const partySize = body.partySize == null || String(body.partySize).trim() === ""
+    ? null
+    : Number(body.partySize);
   const durationHours = Number(body.durationHours);
-  if (!Number.isInteger(partySize) || partySize < 1 || partySize > 250) {
+  if (partySize !== null && (!Number.isInteger(partySize) || partySize < 1 || partySize > 250)) {
     return NextResponse.json({ error: "Party size must be between 1 and 250." }, { status: 400 });
   }
   if (![2, 3, 4, 5].includes(durationHours)) {
